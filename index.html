@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VR-История: Стань свидетелем великих событий России | Продающий сайт</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ============================================
+           БАЗОВЫЕ СТИЛИ И ПЕРЕМЕННЫЕ - ПРОДАЮЩИЙ ДИЗАЙН
+           ============================================ */
+        :root {
+            --primary-color: #D32F2F;
+            --secondary-color: #FF9800;
+            --accent-color: #4CAF50;
+            --dark-color: #1A237E;
+            --light-color: #F5F5F5;
+            --text-color: #212121;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+            --border-radius: 12px;
+            --gradient-primary: linear-gradient(135deg, #D32F2F 0%, #B71C1C 100%);
+            --gradient-secondary: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            --gradient-dark: linear-gradient(135deg, #1A237E 0%, #0D47A1 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: white;
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-size: 18px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 40px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 20px 45px;
+            border-radius: 50px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            font-size: 1.2rem;
+            box-shadow: 0 8px 25px rgba(211, 47, 47, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-secondary);
+            z-index: -1;
+            transition: var(--transition);
+            opacity: 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(211, 47, 47, 0.4);
+        }
+
+        .btn:hover::before {
+            opacity: 1;
+        }
+
+        .btn-secondary {
+            background: var(--gradient-secondary);
+            box-shadow: 0 8px 25px rgba(255, 152, 0, 0.3);
+        }
+
+        .btn-secondary::before {
+            background: var(--gradient-primary);
+        }
+
+        .btn-large {
+            padding: 25px 60px;
+            font-size: 1.4rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title h2 {
+            color: var(--dark-color);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 20px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 5px;
+            background: var(--gradient-primary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+
+        .section-title p {
+            color: var(--text-color);
+            max-width: 800px;
+            margin: 25px auto 0;
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        /* ============================================
+           ВЕРХНЯЯ ПАНЕЛЬ С КОНТАКТАМИ И ПРИЗЫВОМ
+           ============================================ */
+        .top-bar {
+            background: var(--gradient-dark);
+            color: white;
+            padding: 15px 0;
+            font-size: 1rem;
+        }
+
+        .top-bar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 30px;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-bar-cta {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .top-bar-cta:hover {
+            background: var(--gradient-secondary);
+            transform: translateY(-3px);
+        }
+
+        /* ============================================
+           ШАПКА С НАВИГАЦИЕЙ - ПРОДАЮЩИЙ ВАРИАНТ
+           ============================================ */
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            margin-right: 15px;
+            font-size: 2.5rem;
+        }
+
+        .logo span {
+            color: var(--dark-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 40px;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: var(--text-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            bottom: 0;
+            left: 0;
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* ============================================
+           ГЛАВНЫЙ ЭКРАН (HERO) - ВЫСОКОКОНВЕРСИОННЫЙ
+           ============================================ */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), 
+                        url('https://images.unsplash.com/photo-1531686264889-56fdcb5e7a2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 180px 0 120px;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(to top, white, transparent);
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4.2rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero h1 span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 500;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 80px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           БЛОК С ПРИЗЫВОМ К ДЕЙСТВИЮ НА ГЛАВНОМ ЭКРАНЕ
+           ============================================ */
+        .cta-banner {
+            background: var(--gradient-dark);
+            color: white;
+            padding: 60px 0;
+            margin-top: -50px;
+            position: relative;
+            z-index: 3;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 50px;
+        }
+
+        .cta-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .cta-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .cta-text p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* ============================================
+           ПРЕИМУЩЕСТВА - ВЫГОДЫ ДЛЯ КЛИЕНТА
+           ============================================ */
+        .benefits {
+            background-color: white;
+            padding: 100px 0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .benefit-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 5px solid var(--primary-color);
+            text-align: center;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        .benefit-card p {
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+
+        /* ============================================
+           ИСТОРИЧЕСКИЕ СОБЫТИЯ - ПРОДАЮЩИЙ ВАРИАНТ
+           ============================================ */
+        .historical-events {
+            background-color: #f8f9fa;
+            position: relative;
+        }
+
+        .events-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .events-header h2 {
+            margin-bottom: 0;
+        }
+
+        .event-filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .event-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+
+        .event-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .event-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .event-card:hover .event-img img {
+            transform: scale(1.1);
+        }
+
+        .event-content {
+            padding: 30px;
+        }
+
+        .event-content h3 {
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            font-size: 1.6rem;
+        }
+
+        .event-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+
+        .event-price {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .event-price span {
+            font-size: 1rem;
+            color: var(--text-color);
+            font-weight: normal;
+        }
+
+        .event-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .event-feature {
+            background: rgba(211, 47, 47, 0.1);
+            color: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           ТЕХНОЛОГИИ С ПРИЗЫВОМ К ДЕЙСТВИЮ
+           ============================================ */
+        .immersion-tech {
+            background: var(--gradient-dark);
+            color: white;
+            position: relative;
+        }
+
+        .tech-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 60px;
+            align-items: center;
+        }
+
+        .tech-content h2 {
+            color: white;
+        }
+
+        .tech-content h2::after {
+            background: var(--gradient-secondary);
+        }
+
+        .tech-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .tech-feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .tech-feature:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(10px);
+        }
+
+        .tech-feature i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .tech-feature h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .tech-demo {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ============================================
+           ОТЗЫВЫ И СОЦИАЛЬНОЕ ДОКАЗАТЕЛЬСТВО
+           ============================================ */
+        .testimonials {
+            background-color: white;
+            padding: 100px 0;
+        }
+
+        .testimonials-slider {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin: 0 20px;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .testimonial-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            color: var(--dark-color);
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .testimonial-text::before {
+            content: '"';
+            font-size: 5rem;
+            color: var(--primary-color);
+            position: absolute;
+            top: -30px;
+            left: -10px;
+            opacity: 0.2;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--primary-color);
+        }
+
+        .author-info h4 {
+            color: var(--dark-color);
+            margin-bottom: 5px;
+            font-size: 1.3rem;
+        }
+
+        .author-info p {
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+
+        .rating {
+            color: var(--secondary-color);
+            margin-top: 5px;
+        }
+
+        /* ============================================
+           ЦЕНЫ И ПАКЕТЫ - ПРОДАЮЩИЙ ВАРИАНТ
+           ============================================ */
+        .pricing {
+            background-color: #f8f9fa;
+            padding: 100px 0;
+        }
+
+        .pricing-plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .plan {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 50px 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            border: 3px solid transparent;
+            position: relative;
+        }
+
+        .plan:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .plan.popular {
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .plan.popular::before {
+            content: 'ВЫГОДНО';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-primary);
+            color: white;
+            padding: 10px 30px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 800;
+            box-shadow: 0 5px 15px rgba(211, 47, 47, 0.3);
+        }
+
+        .plan h3 {
+            color: var(--dark-color);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        .plan-price {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
+
+        .plan-price span {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            font-weight: normal;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .plan-features li {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+
+        .plan-features li i {
+            color: var(--accent-color);
+            margin-right: 15px;
+            font-size: 1.3rem;
+        }
+
+        .plan-features li.disabled {
+            color: #999;
+        }
+
+        .plan-features li.disabled i {
+            color: #ccc;
+        }
+
+        /* ============================================
+           ГАРАНТИИ И БЕЗОПАСНОСТЬ
+           ============================================ */
+        .guarantee {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .guarantee-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .guarantee-item {
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            background: #f8f9fa;
+            transition: var(--transition);
+        }
+
+        .guarantee-item:hover {
+            background: white;
+            box-shadow: var(--shadow);
+            transform: translateY(-10px);
+        }
+
+        .guarantee-icon {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
+
+        .guarantee-item h3 {
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        /* ============================================
+           ФИНАЛЬНЫЙ ПРИЗЫВ К ДЕЙСТВИЮ
+           ============================================ */
+        .final-cta {
+            background: var(--gradient-dark);
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1531686264889-56fdcb5e7a2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .final-cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .final-cta h2 {
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .final-cta p {
+            font-size: 1.4rem;
+            margin-bottom: 50px;
+            opacity: 0.9;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .timer-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 25px;
+            border-radius: 15px;
+            min-width: 120px;
+        }
+
+        .timer-number {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .timer-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           КОНТАКТНАЯ ФОРМА
+           ============================================ */
+        .contact-form-section {
+            background: white;
+            padding: 100px 0;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 80px;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--dark-color);
+        }
+
+        .contact-info p {
+            margin-bottom: 40px;
+            color: var(--text-color);
+            font-size: 1.2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 25px;
+            color: white;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            margin-bottom: 10px;
+            color: var(--dark-color);
+            font-size: 1.3rem;
+        }
+
+        .form-container {
+            background: white;
+            padding: 50px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .form-container h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--dark-color);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px 25px;
+            border: 2px solid #eee;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.2);
+        }
+
+        .form-group textarea {
+            height: 180px;
+            resize: vertical;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .price-display {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary-color);
+        }
+
+        /* ============================================
+           ПОДВАЛ
+           ============================================ */
+        footer {
+            background: var(--gradient-dark);
+            color: white;
+            padding: 100px 0 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            margin-bottom: 70px;
+        }
+
+        .footer-logo {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-logo i {
+            margin-right: 15px;
+            color: var(--secondary-color);
+        }
+
+        .footer-links h4,
+        .footer-contact h4 {
+            margin-bottom: 30px;
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--secondary-color);
+            padding-left: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--gradient-primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+        }
+
+        /* ============================================
+           АДАПТИВНОСТЬ
+           ============================================ */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .events-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .plan.popular {
+                transform: none;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .tech-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar {
+                display: none;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 100px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 40px 0;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                z-index: 999;
+            }
+
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            nav ul li {
+                margin: 20px 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.3rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-stats {
+                gap: 40px;
+            }
+            
+            .stat-number {
+                font-size: 2.8rem;
+            }
+            
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .pricing-plans {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 18px 35px;
+                font-size: 1.1rem;
+            }
+            
+            .form-container {
+                padding: 30px 20px;
+            }
+            
+            .timer-item {
+                min-width: 90px;
+                padding: 20px;
+            }
+            
+            .timer-number {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* ============================================
+           АНИМАЦИИ И ЭФФЕКТЫ
+           ============================================ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* ============================================
+           СПЕЦИАЛЬНЫЕ ПРОДАЮЩИЕ ЭЛЕМЕНТЫ
+           ============================================ */
+        .urgency-badge {
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 800;
+            display: inline-block;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        .guarantee-badge {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 800;
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Верхняя панель с контактами -->
+    <div class="top-bar">
+        <div class="container top-bar-container">
+            <div class="contact-info">
+                <span><i class="fas fa-phone-alt"></i> +7 (800) 222-11-33</span>
+                <span><i class="fas fa-clock"></i> Ежедневно 10:00-22:00</span>
+            </div>
+            <a href="#contact" class="top-bar-cta">Бесплатный пробный сеанс!</a>
+        </div>
+    </div>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-vr-cardboard"></i> VR<span>История</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#benefits">Преимущества</a></li>
+                    <li><a href="#historical-events">События</a></li>
+                    <li><a href="#pricing">Цены</a></li>
+                    <li><a href="#testimonials">Отзывы</a></li>
+                    <li><a href="#contact">Заказать</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="urgency-badge">АКЦИЯ: Первый сеанс со скидкой 50%!</div>
+                <h1>Стань <span>свидетелем</span> великих событий России</h1>
+                <p>Уникальная технология VR-погружения позволит вам оказаться в центре исторических событий. Переживите эмоции, которые изменили ход истории!</p>
+                
+                <div class="hero-btns">
+                    <a href="#contact" class="btn btn-large pulse">Записаться на сеанс</a>
+                    <a href="#historical-events" class="btn btn-secondary btn-large">Выбрать событие</a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-item fade-in">
+                        <div class="stat-number">5000+</div>
+                        <div class="stat-text">Довольных клиентов</div>
+                    </div>
+                    <div class="stat-item fade-in">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-text">Положительных отзывов</div>
+                    </div>
+                    <div class="stat-item fade-in">
+                        <div class="stat-number">24</div>
+                        <div class="stat-text">Исторических события</div>
+                    </div>
+                    <div class="stat-item fade-in">
+                        <div class="stat-number">12</div>
+                        <div class="stat-text">Городов России</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Призыв к действию -->
+    <div class="cta-banner">
+        <div class="container cta-container">
+            <div class="cta-text">
+                <h3>Не упустите возможность!</h3>
+                <p>До конца месяца действует специальное предложение для первых 100 клиентов</p>
+            </div>
+            <a href="#contact" class="btn btn-large">Получить скидку 50%</a>
+        </div>
+    </div>
+
+    <!-- Преимущества -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <div class="section-title">
+                <h2>Почему выбирают нас?</h2>
+                <p>Уникальные преимущества, которые делают наше предложение лучшим на рынке</p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Историческая точность</h3>
+                    <p>Каждое событие создано при участии ведущих историков с использованием архивных документов и свидетельств очевидцев</p>
+                </div>
+                
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">
+                        <i class="fas fa-vr-cardboard"></i>
+                    </div>
+                    <h3>Полное погружение</h3>
+                    <p>Технология 360° обзора, 3D звук и тактильная обратная связь создают эффект полного присутствия в историческом событии</p>
+                </div>
+                
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Образовательный эффект</h3>
+                    <p>Лучший способ изучения истории - пережить ее. На 70% повышает запоминаемость исторических фактов</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Исторические события -->
+    <section class="historical-events" id="historical-events">
+        <div class="container">
+            <div class="events-header">
+                <div class="section-title" style="text-align: left; margin-bottom: 0;">
+                    <h2>Популярные события</h2>
+                    <p style="margin-top: 10px;">Выберите историческое событие, в котором хотите оказаться</p>
+                </div>
+                
+                <div class="event-filters">
+                    <button class="filter-btn active" data-filter="all">Все</button>
+                    <button class="filter-btn" data-filter="military">Военные</button>
+                    <button class="filter-btn" data-filter="cultural">Культурные</button>
+                    <button class="filter-btn" data-filter="scientific">Научные</button>
+                </div>
+            </div>
+            
+            <div class="events-grid">
+                <!-- Событие 1 -->
+                <div class="event-card fade-in">
+                    <div class="event-badge">ХИТ ПРОДАЖ</div>
+                    <div class="event-img">
+                        <img src="https://images.unsplash.com/photo-1575974396428-3d7d5c2cacea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Бородинское сражение">
+                    </div>
+                    <div class="event-content">
+                        <h3>Бородинское сражение</h3>
+                        <div class="event-meta">
+                            <span class="event-year">1812 год</span>
+                            <span>Длительность: 45 мин</span>
+                        </div>
+                        <div class="event-price">2 500 ₽ <span>3 500 ₽</span></div>
+                        <p>Окажитесь на поле битвы при Бородино в разгар сражения. Услышьте грохот пушек и почувствуйте напряжение великой битвы.</p>
+                        <div class="event-features">
+                            <span class="event-feature">360° обзор</span>
+                            <span class="event-feature">3D звук</span>
+                            <span class="event-feature">Тактильная обратная связь</span>
+                        </div>
+                        <a href="#contact" class="btn" data-event="Бородинское сражение" data-price="2500">Забронировать сейчас</a>
+                    </div>
+                </div>
+                
+                <!-- Событие 2 -->
+                <div class="event-card fade-in">
+                    <div class="event-badge">НОВИНКА</div>
+                    <div class="event-img">
+                        <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Полет Гагарина">
+                    </div>
+                    <div class="event-content">
+                        <h3>Полет Гагарина</h3>
+                        <div class="event-meta">
+                            <span class="event-year">1961 год</span>
+                            <span>Длительность: 35 мин</span>
+                        </div>
+                        <div class="event-price">2 800 ₽</div>
+                        <p>Переживите момент запуска космического корабля "Восток-1" вместе с Юрием Гагариным. Почувствуйте вибрацию ракеты и увидите Землю из космоса.</p>
+                        <div class="event-features">
+                            <span class="event-feature">Имитация перегрузок</span>
+                            <span class="event-feature">Космическая панорама</span>
+                            <span class="event-feature">Аудиодневник Гагарина</span>
+                        </div>
+                        <a href="#contact" class="btn" data-event="Полет Гагарина" data-price="2800">Забронировать сейчас</a>
+                    </div>
+                </div>
+                
+                <!-- Событие 3 -->
+                <div class="event-card fade-in">
+                    <div class="event-badge">СКИДКА 30%</div>
+                    <div class="event-img">
+                        <img src="https://images.unsplash.com/photo-1576243345690-4e4b79b63288?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Парад Победы">
+                    </div>
+                    <div class="event-content">
+                        <h3>Парад Победы 1945</h3>
+                        <div class="event-meta">
+                            <span class="event-year">1945 год</span>
+                            <span>Длительность: 40 мин</span>
+                        </div>
+                        <div class="event-price">2 100 ₽ <span>3 000 ₽</span></div>
+                        <p>Встаньте в первом ряду на Красной площади 24 июня 1945 года. Услышите речь Жукова и почувствуйте всеобщее ликование народа-победителя.</p>
+                        <div class="event-features">
+                            <span class="event-feature">Эмоциональный саундтрек</span>
+                            <span class="event-feature">Тысячи персонажей</span>
+                            <span class="event-feature">Историческая хроника</span>
+                        </div>
+                        <a href="#contact" class="btn" data-event="Парад Победы 1945" data-price="2100">Забронировать сейчас</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Технологии -->
+    <section class="immersion-tech">
+        <div class="container">
+            <div class="tech-container">
+                <div class="tech-content">
+                    <div class="section-title" style="text-align: left;">
+                        <h2>Технологии полного погружения</h2>
+                        <p>Мы используем передовые технологии для максимального эффекта присутствия</p>
+                    </div>
+                    
+                    <div class="tech-features">
+                        <div class="tech-feature fade-in">
+                            <i class="fas fa-volume-up"></i>
+                            <h3>3D-бинауральный звук</h3>
+                            <p>Вы слышите историю со всех сторон, определяя направление и расстояние до источника звука</p>
+                        </div>
+                        
+                        <div class="tech-feature fade-in">
+                            <i class="fas fa-hands"></i>
+                            <h3>Тактильная обратная связь</h3>
+                            <p>Специальные перчатки передают вибрации и ощущения исторических событий</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 50px;">
+                        <a href="#contact" class="btn btn-large">Попробовать бесплатно</a>
+                    </div>
+                </div>
+                
+                <div class="tech-demo fade-in float">
+                    <div style="background: linear-gradient(45deg, #D32F2F, #FF9800); height: 400px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; border-radius: var(--border-radius);">
+                        <div style="text-align: center;">
+                            <i class="fas fa-vr-cardboard" style="font-size: 5rem; margin-bottom: 20px;"></i>
+                            <p style="font-weight: 700; margin-bottom: 10px;">Демонстрация VR-погружения</p>
+                            <p>Почувствуйте разницу между просмотром видео<br>и полным погружением в историю</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Что говорят наши клиенты</h2>
+                <p>Более 5000 человек уже пережили историю вместе с нами</p>
+            </div>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-text">
+                        "Это невероятно! Я действительно почувствовал себя участником Бородинского сражения. Звуки, вибрации, даже запах пороха - полное погружение. Мои дети теперь увлечены историей как никогда!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <div style="background: linear-gradient(45deg, #D32F2F, #FF9800); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: 700;">
+                                АС
+                            </div>
+                        </div>
+                        <div class="author-info">
+                            <h4>Алексей Смирнов</h4>
+                            <p>Учитель истории, Москва</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 60px;">
+                <div class="guarantee-badge">
+                    <i class="fas fa-shield-alt"></i> Гарантия возврата денег, если не понравится!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Цены -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>Выберите свой пакет</h2>
+                <p>Гибкие тарифы для любого бюджета и потребностей</p>
+            </div>
+            
+            <div class="pricing-plans">
+                <div class="plan fade-in">
+                    <h3>Стандарт</h3>
+                    <div class="plan-price">2 500 ₽</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Один VR-тур на выбор</li>
+                        <li><i class="fas fa-check"></i> Помощь специалиста</li>
+                        <li><i class="fas fa-check"></i> Длительность 45 минут</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Групповой сеанс</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Подарочный сертификат</li>
+                    </ul>
+                    <a href="#contact" class="btn" data-plan="Стандарт" data-price="2500">Выбрать тариф</a>
+                </div>
+                
+                <div class="plan popular fade-in">
+                    <h3>Премиум</h3>
+                    <div class="plan-price">4 500 ₽</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> 2 VR-тура на выбор</li>
+                        <li><i class="fas fa-check"></i> Индивидуальный гид</li>
+                        <li><i class="fas fa-check"></i> Длительность 90 минут</li>
+                        <li><i class="fas fa-check"></i> Групповой сеанс (до 4 чел)</li>
+                        <li><i class="fas fa-check"></i> Подарочный сертификат</li>
+                    </ul>
+                    <a href="#contact" class="btn" data-plan="Премиум" data-price="4500">Выбрать тариф</a>
+                </div>
+                
+                <div class="plan fade-in">
+                    <h3>Семейный</h3>
+                    <div class="plan-price">6 500 ₽</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> 3 VR-тура на выбор</li>
+                        <li><i class="fas fa-check"></i> Индивидуальный гид</li>
+                        <li><i class="fas fa-check"></i> Длительность 120 минут</li>
+                        <li><i class="fas fa-check"></i> Групповой сеанс (до 6 чел)</li>
+                        <li><i class="fas fa-check"></i> 2 подарочных сертификата</li>
+                    </ul>
+                    <a href="#contact" class="btn" data-plan="Семейный" data-price="6500">Выбрать тариф</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Гарантии -->
+    <section class="guarantee">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наши гарантии</h2>
+                <p>Мы берем на себя полную ответственность за ваш комфорт и безопасность</p>
+            </div>
+            
+            <div class="guarantee-container">
+                <div class="guarantee-item fade-in">
+                    <div class="guarantee-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>100% безопасность</h3>
+                    <p>Все оборудование проходит ежедневную санитарную обработку</p>
+                </div>
+                
+                <div class="guarantee-item fade-in">
+                    <div class="guarantee-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>Возврат денег</h3>
+                    <p>Если вам не понравится - вернем деньги в течение 24 часов</p>
+                </div>
+                
+                <div class="guarantee-item fade-in">
+                    <div class="guarantee-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Круглосуточная поддержка</h3>
+                    <p>Наши специалисты ответят на любые вопросы 24/7</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Финальный призыв -->
+    <section class="final-cta">
+        <div class="container">
+            <div class="final-cta-content">
+                <h2>Осталось всего 23 места!</h2>
+                <p>Успейте записаться на бесплатный пробный сеанс по специальной цене. Предложение действует только до конца месяца.</p>
+                
+                <div class="timer">
+                    <div class="timer-item">
+                        <div class="timer-number" id="days">23</div>
+                        <div class="timer-label">Дней</div>
+                    </div>
+                    <div class="timer-item">
+                        <div class="timer-number" id="hours">15</div>
+                        <div class="timer-label">Часов</div>
+                    </div>
+                    <div class="timer-item">
+                        <div class="timer-number" id="minutes">42</div>
+                        <div class="timer-label">Минут</div>
+                    </div>
+                    <div class="timer-item">
+                        <div class="timer-number" id="seconds">18</div>
+                        <div class="timer-label">Секунд</div>
+                    </div>
+                </div>
+                
+                <a href="#contact" class="btn btn-large pulse">Забронировать со скидкой 50%</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контактная форма -->
+    <section class="contact-form-section" id="contact">
+        <div class="container">
+            <div class="contact-container">
+                <div class="contact-info fade-in">
+                    <h3>Оставьте заявку прямо сейчас</h3>
+                    <p>И наш менеджер свяжется с вами в течение 15 минут для подтверждения записи и консультации</p>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Звоните круглосуточно</h4>
+                            <p>+7 (800) 222-11-33</p>
+                            <p>Бесплатный звонок по России</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Посетите наш центр</h4>
+                            <p>Москва, ул. Историческая, д. 15</p>
+                            <p>Ежедневно 10:00-22:00</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 40px;">
+                        <div class="urgency-badge">Только сегодня: скидка 50% на первый сеанс!</div>
+                    </div>
+                </div>
+                
+                <div class="form-container fade-in">
+                    <h3>Записаться на сеанс</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Ваше имя</label>
+                            <input type="text" id="name" placeholder="Иван Иванов" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Ваш телефон</label>
+                            <input type="tel" id="phone" placeholder="+7 (999) 999-99-99" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event">Выберите событие</label>
+                            <select id="event" required>
+                                <option value="" disabled selected>-- Выберите событие --</option>
+                                <option value="borodino">Бородинское сражение (2 500 ₽)</option>
+                                <option value="gagarin">Полет Гагарина (2 800 ₽)</option>
+                                <option value="victory-parade">Парад Победы 1945 (2 100 ₽)</option>
+                                <option value="petersburg">Основание Петербурга (2 300 ₽)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="package">Выберите пакет</label>
+                            <select id="package" required>
+                                <option value="" disabled selected>-- Выберите пакет --</option>
+                                <option value="standard">Стандарт (2 500 ₽)</option>
+                                <option value="premium">Премиум (4 500 ₽)</option>
+                                <option value="family">Семейный (6 500 ₽)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Ваши пожелания</label>
+                            <textarea id="message" placeholder="Особые пожелания, количество человек, предпочтительная дата..."></textarea>
+                        </div>
+                        
+                        <div class="form-footer">
+                            <div class="price-display" id="total-price">0 ₽</div>
+                            <button type="submit" class="btn">Забронировать со скидкой</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-vr-cardboard"></i> VR-История
+                    </div>
+                    <p>Иммерсивные исторические реконструкции. Переживите историю, а не просто узнайте о ней.</p>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Наши события</h4>
+                    <ul>
+                        <li><a href="#historical-events">Бородинское сражение</a></li>
+                        <li><a href="#historical-events">Полет Гагарина</a></li>
+                        <li><a href="#historical-events">Парад Победы 1945</a></li>
+                        <li><a href="#historical-events">Основание Петербурга</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><i class="fas fa-phone-alt"></i> +7 (800) 222-11-33</li>
+                        <li><i class="fas fa-envelope"></i> info@vr-history.ru</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Историческая, 15</li>
+                        <li><i class="fas fa-clock"></i> Ежедневно 10:00-22:00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 "VR-История". Иммерсивные исторические реконструкции. Все права защищены.</p>
+                <p style="margin-top: 15px;">ОГРН 1234567890123 | ИНН 1234567890</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Закрытие мобильного меню при клике на ссылку
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Фильтрация исторических событий
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const eventCards = document.querySelectorAll('.event-card');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Удаляем активный класс у всех кнопок
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Добавляем активный класс текущей кнопке
+                button.classList.add('active');
+                
+                const filterValue = button.getAttribute('data-filter');
+                
+                eventCards.forEach(card => {
+                    if (filterValue === 'all') {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 100);
+                    } else {
+                        // В реальном сайте здесь была бы фильтрация по категориям
+                        // Для демонстрации скроем/покажем случайные карточки
+                        const shouldShow = Math.random() > 0.5;
+                        if (shouldShow) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 100);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    }
+                });
+            });
+        });
+        
+        // Таймер обратного отсчета
+        function updateTimer() {
+            const now = new Date();
+            const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+            endOfMonth.setHours(23, 59, 59, 999);
+            
+            const diff = endOfMonth - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateTimer, 1000);
+        updateTimer();
+        
+        // Расчет цены в форме
+        const eventSelect = document.getElementById('event');
+        const packageSelect = document.getElementById('package');
+        const totalPriceElement = document.getElementById('total-price');
+        
+        function updatePrice() {
+            let price = 0;
+            
+            // Базовая цена за событие
+            const eventPrices = {
+                'borodino': 2500,
+                'gagarin': 2800,
+                'victory-parade': 2100,
+                'petersburg': 2300
+            };
+            
+            const packagePrices = {
+                'standard': 0,
+                'premium': 2000,
+                'family': 4000
+            };
+            
+            if (eventSelect.value) {
+                price += eventPrices[eventSelect.value] || 0;
+            }
+            
+            if (packageSelect.value) {
+                price += packagePrices[packageSelect.value] || 0;
+            }
+            
+            // Применяем скидку 50% для первого сеанса
+            const discount = price * 0.5;
+            const finalPrice = price - discount;
+            
+            if (price > 0) {
+                totalPriceElement.innerHTML = `<span style="text-decoration: line-through; font-size: 1.5rem; color: #999; margin-right: 10px;">${price} ₽</span> ${finalPrice} ₽`;
+            } else {
+                totalPriceElement.textContent = '0 ₽';
+            }
+        }
+        
+        eventSelect.addEventListener('change', updatePrice);
+        packageSelect.addEventListener('change', updatePrice);
+        
+        // Предзаполнение формы при клике на кнопки "Забронировать"
+        document.querySelectorAll('.event-card .btn, .plan .btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const event = this.getAttribute('data-event');
+                const price = this.getAttribute('data-price');
+                const plan = this.getAttribute('data-plan');
+                
+                // Прокрутка к форме
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                
+                // Заполнение формы
+                if (event) {
+                    // Находим соответствующий option в select
+                    const eventOptions = eventSelect.options;
+                    for (let i = 0; i < eventOptions.length; i++) {
+                        if (eventOptions[i].textContent.includes(event)) {
+                            eventSelect.value = eventOptions[i].value;
+                            break;
+                        }
+                    }
+                }
+                
+                if (plan) {
+                    // Находим соответствующий option в select пакетов
+                    const packageOptions = packageSelect.options;
+                    for (let i = 0; i < packageOptions.length; i++) {
+                        if (packageOptions[i].textContent.includes(plan)) {
+                            packageSelect.value = packageOptions[i].value;
+                            break;
+                        }
+                    }
+                }
+                
+                updatePrice();
+                
+                // Фокус на поле имени
+                setTimeout(() => {
+                    document.getElementById('name').focus();
+                }, 500);
+            });
+        });
+        
+        // Форма обратной связи
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const eventText = eventSelect.options[eventSelect.selectedIndex].text;
+            const packageText = packageSelect.options[packageSelect.selectedIndex].text;
+            const finalPrice = totalPriceElement.textContent;
+            
+            // Здесь обычно отправка на сервер
+            // Для демонстрации покажем сообщение
+            alert(`Спасибо, ${name}! Ваша заявка принята.\n\nМы свяжемся с вами по номеру ${phone} в течение 15 минут для подтверждения записи.\n\nСобытие: ${eventText}\nПакет: ${packageText}\nСумма к оплате: ${finalPrice}\n\n*Скидка 50% будет применена при оплате.`);
+            
+            // Сброс формы
+            contactForm.reset();
+            updatePrice();
+        });
+        
+        // Анимация появления элементов при скролле
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        // Проверка при загрузке
+        fadeInOnScroll();
+        
+        // Проверка при скролле
+        window.addEventListener('scroll', fadeInOnScroll);
+        
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Инициализация цены
+        updatePrice();
+    </script>
+</body>
+</html>
